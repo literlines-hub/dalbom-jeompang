@@ -168,9 +168,9 @@ nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-size:16px}
 <div class="sec-h">
 <p class="lbl"><svg aria-hidden="true" width="30" height="20" viewBox="0 0 30 20" style="flex:0 0 30px"><g transform="translate(1 13) rotate(-28) scale(0.36)"><path d="M0 0 C10 -13 34 -14 48 0 C34 14 10 13 0 0 Z" fill="#6F7F45"/><path d="M3 0 L44 0" stroke="#D3DAB0" stroke-width="1.2" opacity=".75"/></g><g transform="translate(7 9) rotate(18) scale(0.3)"><path d="M0 0 C10 -13 34 -14 48 0 C34 14 10 13 0 0 Z" fill="#8A9A5B"/><path d="M3 0 L44 0" stroke="#D3DAB0" stroke-width="1.2" opacity=".75"/></g><g><circle cx="22" cy="12" r="6" fill="#EE7A2A"/><ellipse cx="19.7" cy="10.1" rx="1.9" ry="1.1" fill="#F7AE70" opacity=".75"/><path d="M22 4.0 L22 6.8" stroke="#6B4429" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20.0" cy="6.8" rx="2.4" ry="1.0" fill="#4E5B2E" transform="rotate(-25 20.0 6.8)"/><ellipse cx="24.0" cy="6.8" rx="2.4" ry="1.0" fill="#4E5B2E" transform="rotate(25 24.0 6.8)"/><ellipse cx="22" cy="7.4" rx="1.4" ry="0.8" fill="#5E6B36"/></g></svg>이번 주에 굽는 빵</p>
 <h2>언제 받아 보실래요?</h2>
-<p>받는 날마다 만날 수 있는 빵과 수량이 달라요. 날을 고르고 빵을 확인한 뒤, 스마트스토어의 ‘이번 주 빵’ 상품에서 같은 날과 빵을 골라 주문해요. 여러 날을 골라도 한 번에 결제돼요.</p>
+<p>받는 날마다 만날 수 있는 빵이 달라요. 날을 고르고 빵을 확인한 뒤, 스마트스토어의 ‘이번 주 빵’ 상품에서 같은 날과 빵을 골라 주문해요. 여러 날을 골라도 한 번에 결제돼요.</p>
 <p>매주 화요일 자정에 주문이 마감되고, 그다음 주 목·금·토에 받을 빵이 새로 올라와요.</p>
-<span class="sample" id="sampleLbl" hidden>빵 이름, 가격, 수량, 날짜는 화면을 보여 드리기 위한 예시예요.</span>
+<span class="sample" id="sampleLbl" hidden>빵 이름, 가격, 날짜는 화면을 보여 드리기 위한 예시예요.</span>
 </div>
 <div class="tabs-w">
 <div class="tabs" role="tablist" aria-label="받는 날" id="tabs"></div>
@@ -324,8 +324,8 @@ function sample(){
  const today = day0(new Date());
  let tue = addDays(today, (2 - today.getDay() + 7) % 7);
  const thu = addDays(tue, 2), iso = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
- const S = (off, b, q, l) => ({ '받는 날짜': iso(addDays(thu, off)), '빵 이름': b, '수량': q, '남은 수량': l });
- const past = (off, b) => ({ '받는 날짜': iso(addDays(today, off)), '빵 이름': b, '수량': '10', '남은 수량': '0' });
+ const S = (off, b) => ({ '받는 날짜': iso(addDays(thu, off)), '빵 이름': b });
+ const past = (off, b) => ({ '받는 날짜': iso(addDays(today, off)), '빵 이름': b });
  return {
   settings: [{ '항목':'메인 사진', '값':'' }, { '항목':'스마트스토어 주소', '값':'' }, { '항목':'가게 주소', '값':'경남 함양군 서하면 함양남서로 3938' }, { '항목':'연락처', '값':'' }, { '항목':'굽는 사람 소개', '값':'함양에서 빵을 굽는 사람의 소개가 들어갈 자리예요. 어디서 배웠고, 왜 지리산 자락에서 굽는지 두세 줄로 적어 주세요.' }, { '항목':'굽는 사람 사진', '값':'' }, { '항목':'사업자 정보', '값':'' }],
   breads: [
@@ -334,7 +334,7 @@ function sample(){
    { '빵 이름':'시골빵', '가격':'8000', '사진':'', '주재료':'밀', '농가':'함양군 예시 농가', '한 줄 소개':'' },
    { '빵 이름':'쌀 바게트', '가격':'5000', '사진':'', '주재료':'햅쌀', '농가':'함양군 예시 농가', '한 줄 소개':'' },
    { '빵 이름':'우리밀 통밀빵', '가격':'7000', '사진':'', '주재료':'밀', '농가':'함양군 예시 농가', '한 줄 소개':'' } ],
-  schedule: [ S(0,'곶감 호두 깜빠뉴','15','3'), S(0,'우리밀 식빵','12','9'), S(1,'곶감 호두 깜빠뉴','15','11'), S(1,'시골빵','14','14'), S(1,'쌀 바게트','10','0'), S(2,'우리밀 통밀빵','12','12'), S(2,'곶감 호두 깜빠뉴','15','15'),
+  schedule: [ S(0,'곶감 호두 깜빠뉴'), S(0,'우리밀 식빵'), S(1,'시골빵'), S(1,'쌀 바게트'), S(2,'우리밀 통밀빵'), S(2,'곶감 호두 깜빠뉴'), S(2,'우리밀 식빵'),
    past(-3,'곶감 호두 깜빠뉴'), past(-4,'우리밀 식빵'), past(-9,'시골빵'), past(-10,'쌀 바게트'), past(-17,'우리밀 통밀빵') ],
   seasons: [{ '절기':'소설', '제목':'첫눈을 기다리는 시간', '글':'처마 밑 곶감이 찬 바람에 천천히 마르는 무렵이에요. 달봄의 빵에도 겨울의 단맛이 더해집니다.', '사진':'' }]
  };
@@ -354,7 +354,7 @@ function termOf(d){
 function build(){
  set = Object.fromEntries(D.settings.map(r => [r['항목'], r['값']]));
  breadInfo = Object.fromEntries(D.breads.map(r => [r['빵 이름'], r]));
- const rows = D.schedule.map(r => ({ date: parseDate(r['받는 날짜']), name: r['빵 이름'], qty: num(r['수량']) ?? 0, left: r['남은 수량'] === '' || r['남은 수량'] == null ? num(r['수량']) ?? 0 : num(r['남은 수량']) ?? 0 })).filter(r => r.date && r.name);
+ const rows = D.schedule.map(r => ({ date: parseDate(r['받는 날짜']), name: r['빵 이름'] })).filter(r => r.date && r.name);
  D.rows = rows;
  const now = new Date(), groups = {};
  rows.forEach(r => { const thu = addDays(r.date, -((r.date.getDay() - 4 + 7) % 7)); const k = +thu; (groups[k] ||= { thu, rows: [] }).rows.push(r); });
@@ -388,30 +388,27 @@ function renderWeek(){
  const cur = week.days.find(d => +d.date === state.day);
  const dl = `${md(addDays(week.thu, -2))}(화) 자정`;
  $('tabs').innerHTML = week.days.map(d => {
-  const left = d.breads.reduce((n, b) => n + b.left, 0), sel = +d.date === state.day;
-  return `<button type="button" role="tab" class="tab${left ? '' : ' closed'}" aria-selected="${sel}" data-day="${+d.date}"><span class="d">${DOW[d.date.getDay()]}</span><span class="dt">${md(d.date)}</span><span class="st">${left ? '남은 빵 ' + left + '개' : '품절'}</span></button>`;
+  const sel = +d.date === state.day;
+  return `<button type="button" role="tab" class="tab" aria-selected="${sel}" data-day="${+d.date}"><span class="d">${DOW[d.date.getDay()]}</span><span class="dt">${md(d.date)}</span><span class="st">빵 ${d.breads.length}가지</span></button>`;
  }).join('');
  const lbl = DOW[cur.date.getDay()];
  $('info').innerHTML = `<b>${lbl}요일 ${md(cur.date)} 도착 예정</b><span>주문 마감 ${dl}</span>`;
  $('cards').innerHTML = cur.breads.map(b => {
-  const info = breadInfo[b.name] || {}, closed = b.left === 0, low = !closed && b.left <= 5;
-  const lt = closed ? '<span class="gone">품절</span>' : (low ? '<span class="low">얼마 안 남았어요</span>' : `<span>${b.left}개 남음</span>`);
-  const act = closed ? '<span class="soldout">이날은 마감 · 다른 요일을 골라 보세요</span>' : `<span class="optnote">스마트스토어에서 ‘${lbl} · ${esc(b.name)}’ 고르기</span>`;
+  const info = breadInfo[b.name] || {};
+  const act = `<span class="optnote">스마트스토어에서 ‘${lbl} · ${esc(b.name)}’ 고르기</span>`;
   const src = info['주재료'] ? `<p class="src">${ART.leaf}${esc(info['주재료'])}${info['농가'] ? ' · ' + esc(info['농가']) : ''}</p>` : '';
   const desc = info['한 줄 소개'] ? `<p class="desc1">${esc(info['한 줄 소개'])}</p>` : '';
-  const pct = b.qty ? Math.round(b.left / b.qty * 100) : 0;
-  return `<article class="card"><div class="ph">${drawn(b.name)}${photo(info['사진'], b.name)}</div><div class="cb"><div class="head"><h3>${esc(b.name)}</h3>${src}${desc}<span class="price">${won(num(info['가격']))}</span></div><div class="meter"><div class="row">${lt}<span>이날 ${b.qty}개</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>${act}</div></article>`;
+  return `<article class="card"><div class="ph">${drawn(b.name)}${photo(info['사진'], b.name)}</div><div class="cb"><div class="head"><h3>${esc(b.name)}</h3>${src}${desc}<span class="price">${won(num(info['가격']))}</span></div>${act}</div></article>`;
  }).join('');
- const anyOpen = week.rows.some(b => b.left > 0);
  const first = week.days[0].date, last = week.days[week.days.length - 1].date;
  const href = D.shop ? ` href="${esc(D.shop)}" target="_blank" rel="noopener"` : ' href="#order"';
- const btn = st => anyOpen ? `<a class="nbtn"${href}${st}>스마트스토어에서 주문하기 →</a>` : `<span class="nbtn off"${st}>이번 주 빵은 모두 주문 마감</span>`;
- const ex = cur.breads.find(b => b.left) || cur.breads[0];
+ const btn = st => `<a class="nbtn"${href}${st}>스마트스토어에서 주문하기 →</a>`;
+ const ex = cur.breads[0];
  $('order').innerHTML = '<h3>이번 주 빵은 스마트스토어<br>상품 하나로 주문해요</h3>'
   + `<ol class="howto"><li><span>1</span><div><b>스마트스토어 ‘이번 주 빵’ 상품을 열어요</b><small>${md(first)}~${md(last)} 받는 빵이 한 상품에 모여 있어요</small></div></li>`
   + `<li><span>2</span><div><b>받는 날을 고르고, 그날 빵을 골라요</b><small>예: ‘${lbl} · ${esc(ex.name)}’</small></div></li>`
   + '<li><span>3</span><div><b>다른 날도 사려면 2번을 한 번 더</b><small>모두 담은 뒤 한 번에 결제해요</small></div></li></ol>'
-  + btn('') + '<p class="note">네이버 아이디로 주문해요. 받는 날이 달라도 한 상품 안에서 골라 한 번에 결제돼요.<br>정확한 재고는 스마트스토어 주문 화면 기준이에요.</p>';
+  + btn('') + '<p class="note">네이버 아이디로 주문해요. 받는 날이 달라도 한 상품 안에서 골라 한 번에 결제돼요.<br>남은 수량은 스마트스토어 주문 화면에서 확인해요. 다 팔린 빵은 그곳에서 품절로 보여요.</p>';
  $('mbar').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><small style="font-size:13px;color:#D2C3AE">${lbl}요일 ${md(cur.date)} 도착 예정</small><small style="font-size:12px;color:#D2C3AE">마감 ${dl}</small></div>` + btn(' style="min-height:48px;font-size:15px"');
 }
 

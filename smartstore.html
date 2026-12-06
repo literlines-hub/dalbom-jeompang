@@ -142,6 +142,7 @@ nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:26px;font-size:16px}
 .ss .lbl2{color:#666;font-size:12px;margin-top:2px}.ss .pick{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:#F2FBF5;border-radius:6px;font-size:12.5px}.ss .sum{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding-top:4px;border-top:1px solid #EEE}
 .ss .cap{font-size:11px;color:#7A6A5C;text-align:center}
 .flow{display:flex;align-items:center;gap:8px;font-size:13px;color:#D2C3AE;flex-wrap:wrap}.flow b{font-weight:400;color:#F4ECE0}
+.howto{word-break:keep-all;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.howto li{display:flex;gap:12px;align-items:flex-start}.howto li>span{flex:0 0 26px;height:26px;border-radius:50%;background:#F4ECE0;color:var(--walnut);display:flex;align-items:center;justify-content:center;font-size:14px}.howto b{font-weight:400;font-size:15px;display:block}.howto small{font-size:13px;color:#D2C3AE}
 .optnote{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed #CDBFA9;border-radius:999px;font-size:14px;color:var(--sub);margin-top:6px;text-align:center;padding:0 12px}
 @media (max-width:760px){
  .week .wrap{padding-top:44px;padding-bottom:44px;gap:18px}.sec-h p{font-size:15px}
@@ -324,13 +325,7 @@ function render(){
  const days = W.map(d => { const o = d.breads.some(b => b.left > 0); return `<span class="${d.key === cur.key ? 'on' : ''}${o ? '' : ' x'}">${d.label}</span>`; }).join('');
  const opts = cur.breads.map(b => `<div class="opt${b.left ? '' : ' x'}"><span>${b.name}</span><span>${!b.left ? '품절' : won(b.price) + (b.left <= 5 ? ' · 얼마 안 남음' : ' · 남은 ' + b.left + '개')}</span></div>`).join('');
  $('order').innerHTML = '<h3>이번 주 빵은 스마트스토어<br>상품 하나로 주문해요</h3>'
-  + '<div class="flow"><b>받는 날 고르기</b>→<b>빵 고르기</b>→<b>한 번에 결제</b></div>'
-  + `<div class="ss" aria-label="스마트스토어 상품 화면 예시"><div class="bar1"><span>달봄점빵 스마트스토어</span><span>상품 화면 예시</span></div>`
-  + `<strong style="font-size:15px">이번 주 달봄점빵 (${first}~${last})</strong>`
-  + `<span class="lbl2">옵션 1 · 받는 날</span><div class="days">${days}</div>`
-  + `<span class="lbl2">옵션 2 · ${cur.label}요일 빵</span>${opts}`
-  + '<span class="lbl2">선택한 옵션 (여러 날을 함께 담은 예)</span><div class="pick"><span>목 · 곶감 호두 깜빠뉴 × 2</span><span>18,000원</span></div><div class="pick"><span>금 · 시골빵 × 1</span><span>8,000원</span></div><div class="sum"><span>합계</span><span>26,000원 + 배송비</span></div>'
-  + '<span class="cap">실제 화면이 아니라 이해를 돕기 위해 간단히 그린 예시예요</span></div>'
+  + `<ol class="howto"><li><span>1</span><div><b>스마트스토어 ‘이번 주 빵’ 상품을 열어요</b><small>${first}~${last} 받는 빵이 한 상품에 모여 있어요</small></div></li><li><span>2</span><div><b>받는 날을 고르고, 그날 빵을 골라요</b><small>예: ‘${cur.label} · ${cur.breads.find(b=>b.left)?.name || cur.breads[0].name}’</small></div></li><li><span>3</span><div><b>다른 날도 사려면 2번을 한 번 더</b><small>모두 담은 뒤 한 번에 결제해요</small></div></li></ol>`
   + btn('') + '<p class="note">네이버 아이디로 주문해요. 받는 날이 달라도 한 상품 안에서 골라 한 번에 결제돼요.<br>정확한 재고는 스마트스토어 주문 화면 기준이에요.</p>';
  $('mbar').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><small style="font-size:13px;color:#D2C3AE">${cur.label}요일 ${cur.date} 도착 예정</small><small style="font-size:12px;color:#D2C3AE">마감 ${cur.deadline}</small></div>` + btn(' style="min-height:48px;font-size:15px"');
 }
